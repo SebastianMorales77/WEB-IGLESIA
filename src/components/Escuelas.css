@@ -1,0 +1,118 @@
+/* ===== ESCUELAS (estilo classroom) =====
+   Si tu proyecto ya tiene variables de color/fuente, cambia estas 3 líneas. */
+.esc {
+  --esc-font-display: var(--font-display, 'Unbounded', 'Archivo Black', 'Arial Black', sans-serif);
+  --esc-text: var(--text, #f2f2f2);
+  --esc-muted: rgba(255, 255, 255, 0.62);
+  --esc-line: rgba(255, 255, 255, 0.12);
+  --esc-card: rgba(255, 255, 255, 0.04);
+  --esc-accent: #c8385c;
+  scroll-margin-top: 80px;
+  padding: 96px 0;
+  color: var(--esc-text);
+}
+.esc__wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+.esc__badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--esc-line); border-radius: 999px;
+  padding: 7px 14px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--esc-muted);
+}
+.esc__badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--esc-accent); }
+
+.esc__giant {
+  font-family: var(--esc-font-display);
+  font-size: clamp(2.2rem, 9vw, 6.5rem);
+  line-height: 0.95; margin: 22px 0 18px;
+  text-transform: uppercase; color: var(--esc-accent);
+  overflow-wrap: anywhere; letter-spacing: -0.02em;
+}
+.esc__lead { max-width: 560px; color: var(--esc-muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 28px; }
+.esc__small { color: var(--esc-muted); font-size: 12px; }
+
+/* niveles */
+.esc__levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+.esc__level {
+  text-align: left; cursor: pointer; font: inherit; color: inherit;
+  background: var(--esc-card); border: 1px solid var(--esc-line); border-radius: 20px;
+  padding: 20px; display: flex; flex-direction: column; gap: 6px; transition: 0.2s;
+}
+.esc__level:hover { border-color: var(--lv); transform: translateY(-2px); }
+.esc__level.is-on { border-color: var(--lv); background: color-mix(in srgb, var(--lv) 14%, transparent); }
+.esc__num {
+  font-family: var(--esc-font-display); font-size: 3rem; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1.5px var(--lv);
+}
+.esc__level strong { font-size: 1.15rem; }
+.esc__level small { color: var(--esc-muted); }
+.esc__levelinfo { margin: 22px 0 18px; color: var(--esc-muted); }
+
+/* tarjetas */
+.esc__card {
+  background: var(--esc-card); border: 1px solid var(--esc-line); border-radius: 18px; padding: 18px 20px;
+}
+.esc__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.esc__module {
+  text-align: left; cursor: pointer; font: inherit; color: inherit;
+  display: flex; flex-direction: column; gap: 8px; transition: 0.2s;
+}
+.esc__module:hover { border-color: var(--esc-accent); transform: translateY(-3px); }
+.esc__module p { margin: 0; color: var(--esc-muted); font-size: 0.92rem; line-height: 1.5; flex: 1; }
+.esc__module small { color: var(--esc-accent); font-size: 12px; }
+.esc__modnum {
+  font-family: var(--esc-font-display); font-size: 1.6rem; color: transparent; -webkit-text-stroke: 1px var(--esc-accent);
+}
+
+/* vista módulo */
+.esc__back {
+  background: none; border: 0; color: var(--esc-muted); cursor: pointer; font: inherit;
+  padding: 0; margin-bottom: 24px;
+}
+.esc__back:hover { color: var(--esc-text); }
+.esc__progress { height: 8px; max-width: 320px; background: var(--esc-line); border-radius: 99px; overflow: hidden; }
+.esc__progress div { height: 100%; background: var(--esc-accent); transition: width 0.3s; }
+
+.esc__tabs { display: flex; gap: 8px; margin: 28px 0 24px; padding-bottom: 20px; border-bottom: 1px solid var(--esc-line); flex-wrap: wrap; }
+.esc__tabs button {
+  font: inherit; cursor: pointer; color: var(--esc-text); background: none;
+  border: 1px solid var(--esc-line); border-radius: 999px; padding: 9px 20px;
+}
+.esc__tabs button.is-on { background: #e6e6e6; color: #111; border-color: #e6e6e6; font-weight: 600; }
+
+.esc__stack { display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.esc__h3 { margin: 18px 0 2px; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--esc-muted); }
+.esc__empty { color: var(--esc-muted); }
+
+.esc__post { display: flex; gap: 14px; }
+.esc__post p { margin: 4px 0 0; color: var(--esc-muted); }
+.esc__date { color: var(--esc-muted); font-size: 0.85rem; }
+.esc__avatar {
+  flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--esc-accent); color: #fff; font-weight: 700; margin-right: 2px;
+}
+.esc__avatar--soft { background: var(--esc-line); }
+.esc__person { display: flex; align-items: center; gap: 12px; }
+
+.esc__task { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+.esc__task input { accent-color: var(--esc-accent); width: 18px; height: 18px; margin-top: 2px; }
+.esc__task em { display: block; font-style: normal; font-size: 0.82rem; color: var(--esc-muted); margin-top: 3px; }
+.esc__task.is-done span { text-decoration: line-through; opacity: 0.55; }
+
+.esc__class { display: flex; align-items: center; gap: 14px; }
+.esc__class > div { flex: 1; }
+.esc__type {
+  flex: none; font-size: 10px; letter-spacing: 0.12em; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--esc-accent); color: var(--esc-accent);
+}
+.esc__btn {
+  flex: none; background: #fff; color: #111; text-decoration: none; font-weight: 600;
+  padding: 9px 18px; border-radius: 999px; font-size: 0.9rem;
+}
+.esc__soon { flex: none; font-size: 0.82rem; color: var(--esc-muted); }
+
+@media (max-width: 760px) {
+  .esc { padding: 72px 0; }
+  .esc__levels { grid-template-columns: 1fr; }
+  .esc__class { flex-wrap: wrap; }
+}

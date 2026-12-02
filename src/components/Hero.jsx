@@ -1,42 +1,39 @@
-const words = ['Fe', 'Comunidad', 'Propósito', 'Jóvenes', 'Adoración', 'Amor']
-const track = [...words, ...words, ...words, ...words]
+import { ir } from '../utils/scroll'
 
 export default function Hero() {
-    return (
-        <section className="hero" id="inicio">
-            <div className="badge" aria-hidden="true">
-                <svg viewBox="0 0 130 130">
-                    <defs>
-                        <path id="c" d="M65,65 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0" />
-                    </defs>
-                    <text>
-                        <textPath href="#c">permanece en él · permanece en él ·</textPath>
-                    </text>
-                </svg>
-            </div>
+  return (
+    <section id="inicio" className="hero">
+      <span className="badge"><i /> Iglesia cristiana · Domingos</span>
 
-            <span className="tag"><b></b> Iglesia cristiana · Domingos</span>
-            <h1>
-                <span>LA</span>
-                <span className="out">VID.</span>
-            </h1>
+      <h1 className="hero__title">
+        <span>La</span>
+        <span className="out">Vid.</span>
+      </h1>
 
-            <div className="sub">
-                <p className="verse">
-                    Un lugar para conectar con Dios, crecer en comunidad y encontrar tu propósito. Ven como eres.
-                    <em>Juan 15:5 — Yo soy la vid, ustedes los sarmientos.</em>
-                </p>
-                <div className="cta">
-                    <a href="#reuniones" className="btn solid">Únete este domingo</a>
-                    <a href="#nosotros" className="btn ghost">Conócenos</a>
-                </div>
-            </div>
+      <p className="hero__sub">
+        Cristo es el centro de todo. Una comunidad joven que permanece en Él, crece en su Palabra y
+        vive su propósito. Ven como eres.
+      </p>
+      <p className="hero__verse">Juan 15:5 — Yo soy la vid, ustedes las ramas.</p>
 
-            <div className="marquee" aria-hidden="true">
-                <div className="track">
-                    {track.map((w, i) => <span key={i}>{w}</span>)}
-                </div>
-            </div>
-        </section>
-    )
+      <div className="hero__cta">
+        <button className="btn" onClick={() => ir('cultos')}>Únete este domingo</button>
+        <button className="btn btn--ghost" onClick={() => ir('eventos')}>Ver eventos</button>
+      </div>
+
+      <div className="seal" aria-hidden="true">
+        <svg viewBox="0 0 200 200" className="seal__ring">
+          <defs>
+            <path id="circulo" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+          </defs>
+          <text>
+            <textPath href="#circulo" textLength="500" lengthAdjust="spacing">
+              PERMANECEMOS EN ÉL · PERMANECEMOS EN ÉL ·
+            </textPath>
+          </text>
+        </svg>
+        <span className="seal__cross">✝</span>
+      </div>
+    </section>
+  )
 }
